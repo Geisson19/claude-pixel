@@ -1,0 +1,22 @@
+{
+  "name": "pixel-cues",
+  "version": "0.1.0",
+  "description": "Original 8-bit sound cues for the Claude desktop app: a chime when a turn ends, a blip when Claude asks, a buzz on an error. Drop your own sound files in its sounds folder to replace any of them. It plays sounds and nothing else: no network.",
+  "author": {
+    "name": "Geisson Ponce",
+    "url": "https://github.com/Geisson19"
+  },
+  "homepage": "https://github.com/Geisson19/claude-pixel",
+  "repository": "https://github.com/Geisson19/claude-pixel",
+  "supportUrl": "https://github.com/Geisson19/claude-pixel/issues",
+  "keywords": [
+    "sound",
+    "chiptune",
+    "8-bit",
+    "cues",
+    "theme",
+    "claude-code-mod"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "license": "MIT"
+}
