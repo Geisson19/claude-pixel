@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+.mcpb-cache/
+# Written by Claude Code when it loads a mod: the API types for the editor.
+.claude-plugin/types/
+# Sound files a person drops in for their own use, such as audio from a game they own, stay on their machine.
+plugins/pixel-cues/sounds/*
+!plugins/pixel-cues/sounds/.gitkeep

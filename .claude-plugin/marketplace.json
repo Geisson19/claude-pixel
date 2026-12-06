@@ -1,0 +1,9 @@
+{
+  "name": "claude-pixel",
+  "owner": { "name": "Geisson Ponce" },
+  "description": "A pixel-art map of Claude's work beside the chat, and original 8-bit sound cues for the desktop app",
+  "plugins": [
+    { "name": "pixel-map", "source": "./plugins/pixel-map" },
+    { "name": "pixel-cues", "source": "./plugins/pixel-cues" }
+  ]
+}
