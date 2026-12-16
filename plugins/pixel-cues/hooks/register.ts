@@ -64,7 +64,7 @@ function playOwn($: EngineInterface, own: Partial<Record<CueName, string>>, cue:
   const asset = own[cue]
   if (asset === undefined) return
   $.audio.play({ asset }).catch((error: unknown) => {
-    $.ui.status(`pixel-cues: ${asset} did not play: ${error instanceof Error ? error.message : String(error)}`)
+    $.ui.status(`${asset} did not play: ${error instanceof Error ? error.message : String(error)}`)
   })
 }
 
@@ -77,9 +77,9 @@ export const register: Register = on => {
     // A build that does not take `sound` refuses the whole set; say so in the status line rather than drop it.
     try {
       const set = await $.theme.set({ sound: cuesLeft(own) })
-      if (!set.isDrawn) $.ui.status(`pixel-cues: ${set.reason}`)
+      if (!set.isDrawn) $.ui.log(set.reason, { to: 'debug' })
     } catch (error) {
-      $.ui.status(`pixel-cues: ${error instanceof Error ? error.message : String(error)}`)
+      $.ui.status(error instanceof Error ? error.message : String(error))
     }
     return next(e)
   })
