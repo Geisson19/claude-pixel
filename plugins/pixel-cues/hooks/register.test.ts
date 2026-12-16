@@ -55,3 +55,23 @@ test('with no sounds folder every cue is the built-in chiptune and nothing plays
   expect(Object.keys(themes[0]?.sound?.cues ?? {}).sort()).toEqual(['ask', 'compact', 'done', 'error', 'send', 'tool'])
   expect(played).toEqual([])
 })
+
+test('a session with no app attached yet keeps the cues and shows no status', async ($, on) => {
+  const themes: ThemeSetArgs[] = []
+  const statuses: unknown[] = []
+  on('fs.exists', () => ({ value: false }))
+  on('theme.set', (_, e) => {
+    themes.push(e)
+    return { value: { isDrawn: false, requestId: 'r', reason: 'no attached client draws themes yet' } }
+  })
+  on('ui.status', (_, e) => {
+    statuses.push(e)
+    return { value: undefined }
+  })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+
+  expect(themes.length).toBe(1)
+  expect(statuses).toEqual([])
+})
